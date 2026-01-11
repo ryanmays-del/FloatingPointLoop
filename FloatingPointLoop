@@ -1,0 +1,47 @@
+import java.util.Scanner;
+
+public class FloatingPointLoop {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        int count = 0;
+        double total = 0.0;
+        double maxValue = 0.0;
+        double minValue = 0.0;
+
+        while (count < 5) {
+            System.out.print("Enter a floating-point number: ");
+            double value = input.nextDouble();
+
+            total += value;
+
+            if (count == 0) {
+                maxValue = value;
+                minValue = value;
+            } else {
+                if (value > maxValue) {
+                    maxValue = value;
+                }
+                if (value < minValue) {
+                    minValue = value;
+                }
+            }
+
+            count++; // prevents endless loop
+        }
+
+        double average = total / 5.0;
+        double interest = total * 0.20;
+
+        System.out.println("\nResults:");
+        System.out.println("Total: " + total);
+        System.out.println("Average: " + average);
+        System.out.println("Maximum: " + maxValue);
+        System.out.println("Minimum: " + minValue);
+        System.out.println("Interest at 20%: " + interest);
+
+        input.close();
+    }
+}
